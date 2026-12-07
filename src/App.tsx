@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Activity, ArrowDown, ArrowUpRight, Dumbbell, MapPin, Plus, SlidersHorizontal } from "lucide-react";
 import { CLINIC_INFO, CREDENTIALS } from "./data/clinicData";
 import "./App.css";
@@ -58,6 +59,20 @@ function EvaluationLink() {
     <a className="button" href={whatsapp} target="_blank" rel="noopener noreferrer">
       Agendar pelo WhatsApp <ArrowUpRight size={19} aria-hidden="true" />
     </a>
+  );
+}
+
+function StudioMap() {
+  const [visible, setVisible] = useState(false);
+
+  return visible ? (
+    <iframe className="studio-map" title="Mapa do Espaço Personal em Campinas" src={CLINIC_INFO.mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+  ) : (
+    <div className="studio-map map-cover">
+      <MapPin size={27} aria-hidden="true" />
+      <p>Espaço Personal · Campinas</p>
+      <button type="button" className="text-link" onClick={() => setVisible(true)}>Exibir mapa do Google</button>
+    </div>
   );
 }
 
@@ -197,7 +212,7 @@ export function App() {
               {sectionPhotos.estudio ? (
                 <img className="section-photo studio-photo" {...sectionPhotos.estudio} loading="lazy" />
               ) : (
-                <iframe className="studio-map" title="Mapa do Espaço Personal em Campinas" src={CLINIC_INFO.mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                <StudioMap />
               )}
               <div className="address">
                 <MapPin size={22} aria-hidden="true" />
@@ -218,6 +233,8 @@ export function App() {
           <a href={`tel:+${CLINIC_INFO.whatsappNumber}`}>{CLINIC_INFO.phoneDisplay}</a>
           <a href={CLINIC_INFO.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={15} aria-hidden="true" /></a>
           <a href={`mailto:${CLINIC_INFO.email}`}>E-mail</a>
+          <a href={`${import.meta.env.BASE_URL}politicas.html#termos`}>Termos de uso</a>
+          <a href={`${import.meta.env.BASE_URL}politicas.html#privacidade`}>Privacidade e cookies</a>
         </div>
       </footer>
     </>

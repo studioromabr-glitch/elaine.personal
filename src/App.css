@@ -111,3 +111,7 @@ details[open] { padding-bottom: 14px; }
   .visit-steps li { padding-right: 0; }
   .service-photo { aspect-ratio: 16 / 9; }
 }
+
+.map-cover { display: grid; align-content: center; justify-items: center; gap: 12px; padding: 16px; background: #e8ece2; color: var(--green); text-align: center; }
+.map-cover p { font-weight: 700; }
+.map-cover button { font: inherit; font-weight: 700; text-decoration: underline; color: inherit; background: transparent; border: 0; padding: 7px; cursor: pointer; }

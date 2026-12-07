@@ -20,7 +20,7 @@ const services = [
   },
   {
     title: "Força e autonomia",
-    text: "Treino para quem quer fortalecer o corpo, trabalhar o equilíbrio e se movimentar melhor nas atividades do dia a dia.",
+    text: "Treino de força e equilíbrio, com atenção especial às pessoas idosas que querem se movimentar melhor no dia a dia.",
     examples: "Envelhecimento, mobilidade e equilíbrio",
     icon: Dumbbell,
   },
@@ -120,7 +120,7 @@ export function App() {
                 <p className="eyebrow">Atendimento individual</p>
                 <h2 id="services-title">Em que posso ajudar?</h2>
               </div>
-              <p className="section-intro">O treino parte do que você consegue fazer hoje e do que quer voltar a fazer, seja subir escadas com mais firmeza ou retomar um esporte.</p>
+              <p className="section-intro">No Espaço Personal, em Campinas, o treino individual parte do que você consegue fazer hoje e do que quer voltar a fazer.</p>
             </div>
             {sectionPhotos.atendimento && <img className="section-photo service-photo" {...sectionPhotos.atendimento} loading="lazy" />}
             <div className="service-grid">

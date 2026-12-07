@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elaine-personal.studioromabr.workers.dev/sitemap.xml

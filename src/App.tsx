@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, MapPin, Plus } from "lucide-react";
+import { Activity, ArrowDown, ArrowUpRight, Dumbbell, MapPin, Plus, SlidersHorizontal } from "lucide-react";
 import { CLINIC_INFO, CREDENTIALS } from "./data/clinicData";
 import "./App.css";
 
@@ -6,20 +6,37 @@ const whatsapp = `https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURICo
 const portrait = `${import.meta.env.BASE_URL}images/elaine-perfil.png`;
 const logo = `${import.meta.env.BASE_URL}images/logo-elaine.png`;
 
+const sectionPhotos: Partial<Record<"atendimento" | "trajetoria" | "estudio", { src: string; alt: string }>> = {
+  // Inserir as fotos aprovadas em public/images e preencher os campos abaixo.
+};
+
 const services = [
   {
-    title: "Voltar a se exercitar",
-    text: "Exercícios adaptados para retomar o movimento depois de uma lesão, cirurgia ou período sem treinar.",
+    title: "Retorno após lesão ou cirurgia",
+    text: "Retome os exercícios de acordo com a sua fase de recuperação e as orientações da equipe de saúde que acompanha seu caso.",
+    examples: "Joelho, coluna, ombro e retorno ao esporte",
+    icon: Activity,
   },
   {
-    title: "Ganhar força e autonomia",
-    text: "Treino de força, equilíbrio e mobilidade para atividades do dia a dia, com atenção especial ao envelhecimento.",
+    title: "Força e autonomia",
+    text: "Treino para quem quer fortalecer o corpo, trabalhar o equilíbrio e se movimentar melhor nas atividades do dia a dia.",
+    examples: "Envelhecimento, mobilidade e equilíbrio",
+    icon: Dumbbell,
   },
   {
-    title: "Treinar com adaptações",
-    text: "Acompanhamento individual para quem precisa ajustar os exercícios por causa de uma condição de saúde ou limitação de movimento.",
+    title: "Exercício adaptado",
+    text: "Ajuste de exercícios, intensidade e progressão para quem precisa de um treino que leve em conta a sua condição de saúde.",
+    examples: "Condições metabólicas e neurológicas",
+    icon: SlidersHorizontal,
   },
 ];
+
+const visitSteps = [
+  { title: "Conversa inicial", text: "Conte o que quer melhorar, como é sua rotina e quais cuidados você já segue." },
+  { title: "Avaliação individual", text: "A Elaine considera seu histórico, seus objetivos e como você se movimenta hoje." },
+  { title: "Plano de treino", text: "Vocês definem por onde começar e o que acompanhar à medida que você avança." },
+];
+
 
 const questions = [
   {
@@ -82,74 +99,108 @@ export function App() {
         </section>
 
         <section className="section services" id="especialidades" aria-labelledby="services-title">
-          <div className="shell split">
-            <div>
-              <p className="eyebrow">Atendimento individual</p>
-              <h2 id="services-title">Em que posso ajudar?</h2>
-              <p className="section-intro">O treino parte do que você consegue fazer hoje e do que quer voltar a fazer.</p>
+          <div className="shell">
+            <div className="section-lead">
+              <div>
+                <p className="eyebrow">Atendimento individual</p>
+                <h2 id="services-title">Em que posso ajudar?</h2>
+              </div>
+              <p className="section-intro">O treino parte do que você consegue fazer hoje e do que quer voltar a fazer, seja subir escadas com mais firmeza ou retomar um esporte.</p>
             </div>
-            <div className="service-list">
-              {services.map((service) => (
-                <article key={service.title}>
-                  <h3>{service.title}</h3>
-                  <p>{service.text}</p>
+            {sectionPhotos.atendimento && <img className="section-photo service-photo" {...sectionPhotos.atendimento} loading="lazy" />}
+            <div className="service-grid">
+              {services.map(({ title, text, examples, icon: Icon }) => (
+                <article key={title} className="service-card">
+                  <Icon size={26} strokeWidth={1.5} aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <p className="service-examples">{examples}</p>
                 </article>
               ))}
             </div>
+            <a className="text-link section-link" href="#avaliacao">Veja como funciona a avaliação <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
         </section>
 
-        <section className="shell section split about" id="trajetoria" aria-labelledby="about-title">
-          <div>
+        <section className="shell section about" id="trajetoria" aria-labelledby="about-title">
+          <div className="about-intro">
             <p className="eyebrow">Sobre a Elaine</p>
             <h2 id="about-title">Prazer, sou Elaine.</h2>
+            <p className="bio">Sou profissional de Educação Física e atendo no Espaço Personal, em Campinas, desde {CLINIC_INFO.since}. Meu trabalho é entender o que você precisa recuperar ou melhorar e adaptar o treino conforme você avança.</p>
+            {sectionPhotos.trajetoria && <img className="section-photo about-photo" {...sectionPhotos.trajetoria} loading="lazy" />}
+            <a className="text-link section-link" href={CLINIC_INFO.instagramUrl} target="_blank" rel="noopener noreferrer">
+              Acompanhe meu trabalho no Instagram <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
-          <div>
-            <p className="bio">Sou profissional de Educação Física e atendo no Espaço Personal, em Campinas, desde {CLINIC_INFO.since}. Meu trabalho é adaptar os exercícios à sua realidade e acompanhar sua evolução de perto.</p>
-            <ul className="credentials">
-              {CREDENTIALS.slice(0, 3).map(({ title }) => <li key={title}>{title}</li>)}
+          <div className="about-career">
+            <h3>Formação e prática</h3>
+            <ul className="career-list">
+              <li><strong>Educação Física</strong><span>PUC-Campinas</span></li>
+              <li><strong>Mestrado em Biomecânica</strong><span>UNICAMP</span></li>
+              <li><strong>Especialização em Ortopedia</strong><span>Instituto Israelita de Ensino Albert Einstein</span></li>
+              <li><strong>Experiência com recuperação e retorno ao movimento</strong><span>Clínica Cohen, Golden Room e Grupo de Estudos do Joelho do Hospital Israelita Albert Einstein</span></li>
             </ul>
             <details>
-              <summary>Mais sobre minha trajetória <Plus size={18} aria-hidden="true" /></summary>
-              <ul className="credentials extra-credentials">
-                {CREDENTIALS.slice(3).map(({ title, detail }) => (
-                  <li key={title}><strong>{title}</strong><p>{detail}</p></li>
-                ))}
+              <summary>Formação em Qigong e outras experiências <Plus size={18} aria-hidden="true" /></summary>
+              <ul className="career-list more-career">
+                <li><strong>{CREDENTIALS[3].title}</strong><span>Estágio em Pequim, na China.</span></li>
+                <li><strong>Mentoria com Dr. Moisés Cohen</strong><span>Atuação na equipe da Clínica Cohen durante esse período.</span></li>
               </ul>
             </details>
           </div>
         </section>
 
-        <section className="section first-visit" aria-labelledby="visit-title">
-          <div className="shell split">
-            <div>
-              <p className="eyebrow">Primeiro atendimento</p>
-              <h2 id="visit-title">O primeiro passo é uma avaliação.</h2>
-              <p className="section-intro">Na avaliação, conversamos sobre sua rotina, seu histórico e o que você quer conseguir com o treino. A partir daí, definimos como começar.</p>
+        <section className="section first-visit" id="avaliacao" aria-labelledby="visit-title">
+          <div className="shell">
+            <div className="section-lead">
+              <div>
+                <p className="eyebrow">Primeiro atendimento</p>
+                <h2 id="visit-title">Como funciona a avaliação</h2>
+              </div>
+              <p className="section-intro">O primeiro encontro ajuda a definir um ponto de partida que faça sentido para a sua rotina e para o seu momento.</p>
             </div>
-            <div className="questions">
-              {questions.map(({ title, text }) => (
-                <details key={title}>
-                  <summary>{title} <Plus size={18} aria-hidden="true" /></summary>
-                  <p>{text}</p>
-                </details>
+            <ol className="visit-steps">
+              {visitSteps.map(({ title, text }, index) => (
+                <li key={title}>
+                  <span className="step-number" aria-hidden="true">0{index + 1}</span>
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </li>
               ))}
+            </ol>
+            <div className="visit-followup">
+              <div>
+                <h3>Quer conversar sobre o seu caso?</h3>
+                <EvaluationLink />
+              </div>
+              <div className="questions">
+                <h3>Dúvidas frequentes</h3>
+                {questions.map(({ title, text }) => (
+                  <details key={title}>
+                    <summary>{title} <Plus size={18} aria-hidden="true" /></summary>
+                    <p>{text}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         <section className="section contact" id="localizacao" aria-labelledby="contact-title">
-          <div className="shell split">
+          <div className="shell location-layout">
             <div>
-              <p className="eyebrow">Campinas · SP</p>
-              <h2 id="contact-title">Vamos marcar sua avaliação?</h2>
-              <p className="section-intro">Consulte os horários disponíveis direto com a Elaine.</p>
+              <p className="eyebrow">Jardim Nossa Senhora Auxiliadora · Campinas</p>
+              <h2 id="contact-title">Conheça o Espaço Personal</h2>
+              <p className="section-intro">Atendimento presencial e individual com horário marcado. Fale com a Elaine para consultar a disponibilidade.</p>
               <EvaluationLink />
             </div>
-            <div className="address">
-              <MapPin size={23} aria-hidden="true" />
-              <div>
-                <h3>Espaço Personal</h3>
+            <div className="studio">
+              {sectionPhotos.estudio ? (
+                <img className="section-photo studio-photo" {...sectionPhotos.estudio} loading="lazy" />
+              ) : (
+                <iframe className="studio-map" title="Mapa do Espaço Personal em Campinas" src={CLINIC_INFO.mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              )}
+              <div className="address">
+                <MapPin size={22} aria-hidden="true" />
                 <address>{CLINIC_INFO.address}<br />{CLINIC_INFO.cityStateZip}</address>
                 <a className="text-link" href={CLINIC_INFO.mapsLink} target="_blank" rel="noopener noreferrer">
                   Como chegar <ArrowUpRight size={17} aria-hidden="true" />
@@ -158,6 +209,7 @@ export function App() {
             </div>
           </div>
         </section>
+
       </main>
 
       <footer className="shell footer">
